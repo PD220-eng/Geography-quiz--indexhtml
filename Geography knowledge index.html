@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Junior Geography Challenge</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#e7f2ff;
+padding:40px;
+}
+
+.quiz{
+background:light blue;
+padding:25px;
+border-radius:10px;
+max-width:900px;
+margin:auto;
+}
+
+h1{
+text-align:center;
+}
+
+.question{
+margin-top:20px;
+}
+
+button{
+padding:12px 20px;
+font-size:16px;
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="quiz">
+
+<h1>🌍 Junior Geography Challenge</h1>
+
+<label><b>Enter your name:</b></label><br>
+<input type="text" id="name" required>
+
+<form id="quizForm">
+<div id="questions"></div>
+<button type="submit">Submit Quiz</button>
+</form>
+
+<h2 id="result"></h2>
+
+</div>
+
+<script>
+
+const questionBank = [
+
+{q:"What layer of the Earth do we live on?",a:["Mantle","Crust","Core","Inner core"],c:1},
+{q:"What rock forms when magma cools?",a:["Sedimentary","Metamorphic","Igneous","Limestone"],c:2},
+{q:"What process breaks rock into smaller pieces?",a:["Weathering","Erosion","Deposition","Transportation"],c:0},
+{q:"What is a large natural stream of water?",a:["River","Ocean","Lake","Canal"],c:0},
+{q:"Which rainfall happens when warm air rises?",a:["Relief","Convectional","Frontal","Acid"],c:1},
+
+{q:"What line divides Earth north and south?",a:["Equator","Prime Meridian","Tropic of Cancer","Arctic Circle"],c:0},
+{q:"What measures temperature?",a:["Thermometer","Barometer","Rain gauge","Compass"],c:0},
+{q:"What measures rainfall?",a:["Thermometer","Rain gauge","Barometer","Wind vane"],c:1},
+{q:"Which direction is at the top of most maps?",a:["South","East","North","West"],c:2},
+{q:"Magma on the Earth's surface is called?",a:["Granite","Lava","Basalt","Ash"],c:1},
+
+{q:"What do we call number of people in an area?",a:["Population","Density","Migration","Settlement"],c:0},
+{q:"People moving into a country?",a:["Immigration","Emigration","Migration","Urbanisation"],c:0},
+{q:"Limestone is what type of rock?",a:["Igneous","Sedimentary","Metamorphic","Volcanic"],c:1},
+{q:"Centre of the Earth?",a:["Crust","Mantle","Core","Outer shell"],c:2},
+{q:"Ireland is in which continent?",a:["Europe","Asia","Africa","America"],c:0},
+
+{q:"A very dry region?",a:["Rainforest","Desert","Tundra","Grassland"],c:1},
+{q:"A bend in a river?",a:["Delta","Meander","Waterfall","Valley"],c:1},
+{q:"Where river meets sea?",a:["Source","Mouth","Channel","Tributary"],c:1},
+{q:"Start of a river?",a:["Mouth","Source","Delta","Estuary"],c:1},
+{q:"Small river joining bigger river?",a:["Tributary","Channel","Stream","Lake"],c:0},
+
+{q:"Cause of earthquakes?",a:["Moving tectonic plates","Rainfall","Wind","Ocean currents"],c:0},
+{q:"Molten rock underground?",a:["Lava","Magma","Ash","Granite"],c:1},
+{q:"Map showing land height?",a:["Road map","Relief map","Political map","Weather map"],c:1},
+{q:"Instrument measuring air pressure?",a:["Barometer","Thermometer","Compass","Rain gauge"],c:0},
+{q:"Capital city of Ireland?",a:["Cork","Galway","Dublin","Limerick"],c:2},
+
+{q:"Movement of people to cities?",a:["Urbanisation","Migration","Transport","Settlement"],c:0},
+{q:"Rain when air rises over mountains?",a:["Relief rainfall","Convectional rainfall","Frontal rainfall","Acid rainfall"],c:0},
+{q:"Largest continent?",a:["Europe","Asia","Africa","Antarctica"],c:1},
+{q:"Line through Greenwich?",a:["Equator","Prime Meridian","Tropic of Cancer","Arctic Circle"],c:1},
+{q:"Study of the Earth's surface?",a:["Geography","Biology","Chemistry","Physics"],c:0},
+
+{q:"Rock changed by heat and pressure?",a:["Metamorphic","Igneous","Sedimentary","Granite"],c:0},
+{q:"Wearing away of land by rivers?",a:["Deposition","Weathering","Erosion","Transport"],c:2},
+{q:"River dropping vertically?",a:["Waterfall","Meander","Delta","Channel"],c:0},
+{q:"Flat fertile land at river mouth?",a:["Delta","Valley","Plateau","Mountain"],c:0},
+{q:"Movement of people?",a:["Migration","Population","Settlement","Urbanisation"],c:0},
+
+{q:"Hottest Earth layer?",a:["Crust","Mantle","Core","Outer crust"],c:2},
+{q:"Ocean west of Ireland?",a:["Atlantic","Pacific","Indian","Arctic"],c:0},
+{q:"Tool for directions on map?",a:["Compass","Barometer","Thermometer","Rain gauge"],c:0},
+{q:"Contour lines show?",a:["Roads","Height","Cities","Rivers"],c:1},
+{q:"Land surrounded by water?",a:["Island","Peninsula","Valley","Mountain"],c:0},
+
+{q:"Large body of salt water?",a:["Ocean","Lake","River","Canal"],c:0},
+{q:"Ice covering land for long periods?",a:["Glacier","River","Ocean","Delta"],c:0},
+{q:"Area where many people live closely?",a:["High population density","Low population density","Rural","Desert"],c:0},
+{q:"Hot wet forest near equator?",a:["Rainforest","Desert","Tundra","Savanna"],c:0},
+{q:"Cold treeless region?",a:["Tundra","Desert","Rainforest","Grassland"],c:0},
+
+{q:"Largest ocean?",a:["Atlantic","Pacific","Indian","Arctic"],c:1},
+{q:"Main gas in Earth's atmosphere?",a:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],c:1},
+{q:"Rock formed from layers of sediment?",a:["Sedimentary","Igneous","Metamorphic","Magma"],c:0},
+{q:"River carrying materials?",a:["Transportation","Weathering","Deposition","Erosion"],c:0},
+{q:"Dropping of material by river?",a:["Deposition","Weathering","Erosion","Transport"],c:0},
+
+{q:"Capital of France?",a:["Paris","Rome","Berlin","Madrid"],c:0},
+{q:"Largest country in the world?",a:["Russia","USA","China","Canada"],c:0},
+{q:"Mountain range in Europe?",a:["Alps","Himalayas","Andes","Rockies"],c:0},
+{q:"River flowing through Egypt?",a:["Nile","Amazon","Danube","Thames"],c:0},
+{q:"Largest desert?",a:["Sahara","Gobi","Kalahari","Arctic"],c:0},
+
+{q:"Earthquake measuring scale?",a:["Richter scale","Kelvin scale","Celsius scale","Beaufort scale"],c:0},
+{q:"Strong circular storm?",a:["Cyclone","Earthquake","Volcano","Tornado"],c:0},
+{q:"Gas causing global warming?",a:["Carbon dioxide","Oxygen","Nitrogen","Helium"],c:0},
+{q:"Melting of ice due to warming?",a:["Climate change","Weathering","Erosion","Deposition"],c:0},
+{q:"Wind measuring scale?",a:["Beaufort scale","Richter scale","Kelvin scale","Mercury scale"],c:0}
+
+];
+
+function shuffle(array){
+return array.sort(()=>Math.random()-0.5);
+}
+
+const selectedQuestions = shuffle(questionBank).slice(0,40);
+
+const container = document.getElementById("questions");
+
+selectedQuestions.forEach((item,index)=>{
+
+let div = document.createElement("div");
+div.classList.add("question");
+
+div.innerHTML = "<p>"+(index+1)+". "+item.q+"</p>";
+
+item.a.forEach((choice,i)=>{
+
+div.innerHTML += `
+<label>
+<input type="radio" name="q${index}" value="${i}">
+${choice}
+</label><br>
+`;
+
+});
+
+container.appendChild(div);
+
+});
+
+document.getElementById("quizForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let name=document.getElementById("name").value;
+
+if(name===""){
+alert("Please enter your name");
+return;
+}
+
+let score=0;
+
+selectedQuestions.forEach((item,index)=>{
+
+let selected=document.querySelector(`input[name="q${index}"]:checked`);
+
+if(selected && Number(selected.value)===item.c){
+score++;
+}
+
+});
+
+let percentage=Math.round((score/40)*100);
+
+document.getElementById("result").innerHTML=
+name+" scored "+score+" out of 40<br><br>Percentage: <b>"+percentage+"%</b>";
+
+window.scrollTo(0,document.body.scrollHeight);
+
+});
+
+</script>
+
+</body>
+</html>
